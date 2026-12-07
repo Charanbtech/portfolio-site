@@ -1,0 +1,113 @@
+.icons-section {
+  position: fixed;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  bottom: 0;
+  z-index: 99;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.social-icons,
+.resume-button {
+  pointer-events: auto;
+}
+
+.social-icons {
+  position: absolute;
+  left: -12px;
+  bottom: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  padding: 10px;
+}
+
+.social-icons span {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #1a1a1a;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, background-color 0.25s ease;
+}
+
+.social-icons a:hover {
+  color: var(--accentColor);
+  background-color: rgba(127, 64, 255, 0.08);
+  transform: translateY(-3px) scale(1.08);
+}
+
+.resume-button {
+  position: absolute;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  bottom: 36px;
+  right: 10px;
+  width: auto;
+  text-wrap: nowrap;
+  letter-spacing: 3.5px;
+  font-size: 14px;
+  line-height: 15px;
+  font-weight: 600;
+  color: #5e5e5e;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.resume-button:hover {
+  color: var(--accentColor);
+  transform: translateY(-2px);
+}
+
+.resume-button span {
+  color: #1a1a1a;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+}
+
+@media only screen and (max-width: 768px) {
+  .resume-button {
+    bottom: 20px;
+    right: 5px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .social-icons {
+    display: flex;
+    gap: 14px;
+  }
+  .social-icons a {
+    font-size: 24px;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .resume-button {
+    font-size: 18px;
+    line-height: 20px;
+  }
+  .resume-button span {
+    font-size: 21px;
+  }
+}

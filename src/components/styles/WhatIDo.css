@@ -1,0 +1,290 @@
+.whatIDO {
+  position: relative;
+  width: var(--cWidth);
+  max-width: 1920px;
+  margin: auto;
+  padding: 130px 0 120px;
+  z-index: 9;
+}
+
+.wid-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 120px);
+  align-items: start;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+/* ---------- Heading (holds its place on desktop while the rows scroll) ---------- */
+
+.wid-head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 44px);
+}
+
+.wid-title {
+  margin: 0;
+  font-size: clamp(56px, 7.2vw, 148px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #141414;
+}
+
+.wid-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.wid-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for the italic slant so letters are not shaved by the mask */
+  padding: 0.04em 0.06em 0.08em 0;
+  margin: -0.04em -0.06em -0.08em 0;
+}
+
+.wid-char {
+  display: inline-block;
+}
+
+.wid-char-italic {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.wid-char-accent {
+  color: var(--accentColor);
+}
+
+.wid-counter {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  color: #141414;
+  font-variant-numeric: tabular-nums;
+}
+
+.wid-counter-mask {
+  display: block;
+  height: 1.4em;
+  overflow: hidden;
+}
+
+.wid-counter-track {
+  display: flex;
+  flex-direction: column;
+}
+
+.wid-counter-track > span {
+  display: block;
+  height: 1.4em;
+  color: var(--accentColor);
+}
+
+.wid-counter-rule {
+  width: 64px;
+  height: 1.5px;
+  background: rgba(127, 64, 255, 0.45);
+}
+
+.wid-counter-total {
+  color: rgba(20, 20, 20, 0.45);
+}
+
+/* The rolling counter only makes sense when the heading is held and motion is on. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+  .wid-counter {
+    display: flex;
+  }
+}
+
+/* ---------- The three disciplines ---------- */
+
+.wid-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wid-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(96px, 11vw, 200px) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 44px);
+  padding: clamp(34px, 3.4vw, 56px) clamp(0px, 1.4vw, 24px) clamp(38px, 3.8vw, 64px);
+}
+
+/* Thin rule that draws across the top of each row */
+.wid-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #45198f, #7f40ff 55%, #b49bff);
+  opacity: 0.55;
+  transform-origin: 0 50%;
+}
+
+/* Soft wash that rises behind a row under the cursor */
+.wid-row::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 0 0;
+  background: linear-gradient(180deg, rgba(127, 64, 255, 0.07), rgba(127, 64, 255, 0.015));
+  border-radius: 0 0 18px 18px;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.wid-num,
+.wid-body {
+  position: relative;
+}
+
+/* Outlined numeral with a gradient-filled twin on top; the twin is unveiled on scroll. */
+.wid-num {
+  overflow: hidden;
+  align-self: start;
+  font-size: clamp(64px, 7.4vw, 150px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 0.06em;
+}
+
+.wid-num-inner {
+  position: relative;
+  display: inline-block;
+}
+
+.wid-num-line {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(127, 64, 255, 0.55);
+}
+
+.wid-num-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, #b49bff, #7f40ff 45%, #45198f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wid-body {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wid-row-title {
+  margin: 0;
+  font-size: clamp(28px, 2.9vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #141414;
+}
+
+.wid-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.wid-word {
+  display: inline-block;
+}
+
+.wid-desc {
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--accentColor);
+}
+
+.wid-details {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  font-size: clamp(15px, 1.08vw, 18px);
+  line-height: 1.65;
+  font-weight: 400;
+  color: #4a4a52;
+}
+
+.wid-tools-label {
+  margin: 24px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: rgba(26, 26, 26, 0.5);
+}
+
+.wid-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wid-tag {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(127, 64, 255, 0.08);
+  border: 1px solid rgba(127, 64, 255, 0.25);
+  color: #1a1a1a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wid-row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .wid-row:hover .wid-body {
+    transform: translateX(12px);
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .whatIDO {
+    padding: 70px 0 60px;
+  }
+
+  .wid-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 0 12px;
+  }
+
+  .wid-title {
+    font-size: clamp(54px, 15vw, 96px);
+  }
+
+  .wid-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 28px 0 34px;
+  }
+
+  .wid-num {
+    font-size: 64px;
+  }
+}

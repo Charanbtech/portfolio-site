@@ -1,0 +1,171 @@
+.header {
+  position:fixed; z-index:9999; inset:0 0 auto;
+  padding:max(5px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) 5px max(5vw,env(safe-area-inset-left));
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(253,251,247,.94); border-bottom:1px solid #372b3724;
+}
+.index-signature { font:600 1.45rem/1 Georgia,serif; letter-spacing:-.07em; display:inline-flex; gap:.19em; align-items:center; min-height:44px; }
+.index-signature em { color:#72419c; }
+.index-close {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:44px;
+  border:0; background:transparent; font:600 .95rem/1 "Geist",sans-serif; cursor:pointer; color:#302435; padding:0 8px;
+}
+.index-sheet { position:fixed; inset:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; margin:0; padding:0; border:0; box-sizing:border-box; background:#f7f1e9; color:#332938; overflow:auto; overscroll-behavior:contain; }
+.index-sheet::backdrop { background:#24152e60; }
+.index-inner { max-width:1440px; margin:auto; padding:max(12px,env(safe-area-inset-top)) 6vw max(24px,env(safe-area-inset-bottom)); }
+.index-heading { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #3926414a; padding-bottom:7px; }
+.index-heading>span { font:italic 1.4rem Georgia,serif; }
+.index-close span { font:1.6rem/1 Georgia,serif; }
+.index-layout { display:grid; grid-template-columns:1.3fr 1fr; min-height:76svh; align-items:center; gap:6vw; padding-block:4vh; }
+.index-layout nav a { display:block; overflow:hidden; padding:.04em .08em .08em; font:500 clamp(2.8rem,min(6.7vw,10svh),6.8rem)/1.08 Georgia,serif; letter-spacing:-.065em; color:inherit; }
+.index-layout a span { display:inline-block; transition:translate .3s,color .3s; }
+.index-layout a:hover span,.index-layout a:focus-visible span { translate:.14em 0; color:#784496; }
+.index-layout a[aria-current] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.1em; }
+.index-print { margin:0; padding:9px 9px 12px; background:#fffdfa; box-shadow:0 12px 32px #362b3d19; transform:rotate(2deg); }
+.index-images { position:relative; aspect-ratio:1.25; overflow:hidden; background:#e7dfeb; }
+.index-images img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.055); transition:opacity .36s,transform .6s; }
+.index-images img[data-visible=true] { opacity:1; transform:scale(1); }
+.index-print figcaption { padding:9px 3px 0; font:italic 1rem Georgia,serif; }
+.index-sheet :focus-visible,.header :focus-visible { outline:2px solid #895ca6; outline-offset:-2px; }
+@media(prefers-reduced-motion:no-preference) {
+ .index-sheet[open] { animation:index-curtain .58s cubic-bezier(.22,.82,.22,1) both; }
+ .index-sheet[open] .index-layout a span { animation:index-type .55s calc(.08s + var(--delay)) cubic-bezier(.2,.8,.2,1) backwards; }
+ @keyframes index-curtain { from { clip-path:var(--button-mask); } to { clip-path:inset(0 round 0px); } }
+ @keyframes index-type { from { transform:translateY(120%) rotate(3deg); } }
+}
+@media(max-width:680px) {
+ .index-layout { grid-template-columns:1fr; align-content:center; }
+ .index-layout nav a { font-size:clamp(2.4rem,min(14vw,10svh),4.8rem); min-height:44px; }
+ .index-print { display:none; }
+}
+
+
+.collection-links { display:flex; gap:clamp(6px,1.3vw,20px); align-items:center; }
+.collection-trigger {
+  display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+  min-height:44px; padding:0 clamp(7px,1.3vw,20px); cursor:pointer;
+  font:600 clamp(.82rem,1.5vw,.98rem)/1.2 "Geist",sans-serif;
+  background:transparent; color:#36263e; border:0; border-radius:6px;
+}
+.collection-trigger:first-child { background:#ede3f4; }
+.collection-trigger i { width:.42em; height:.42em; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:translate .2s; }
+.collection-trigger:hover i,.collection-trigger:focus-visible i { translate:0 2px; }
+.section-thumb { display:none; }
+.credential-preview { position:absolute; inset:0; display:grid; place-items:center; color:#6c4384; background:#ebdff2; }
+.credential-preview svg { width:32%; height:42%; stroke-width:1; }
+@media(max-width:680px) {
+  .header { padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right)); }
+  .index-layout nav a { display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #48314c24; padding-block:14px; font-size:clamp(1.9rem,9vw,3.7rem); }
+  .section-thumb { width:clamp(48px,14vw,80px); aspect-ratio:1.3; display:grid; place-items:center; background:#eadff3; color:#724990; overflow:hidden; flex:none; }
+  .section-thumb img { width:100%; height:100%; object-fit:cover; }
+  .section-thumb svg { width:55%; height:65%; }
+}
+
+.index-sheet { --print-turn:-5deg; --print-offset:28px; }
+.index-sheet[data-personal=true] { --print-turn:6deg; --print-offset:-24px; background:#f5eff7; }
+.index-sheet[data-personal=true] .index-images img { object-position:center 34%; }
+.collection-trigger { position:relative; isolation:isolate; overflow:hidden; }
+.collection-trigger::before {
+  content:""; position:absolute; inset:0; z-index:-1; background:#e2cfee;
+  border-radius:inherit; transform:translateY(105%); transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.collection-trigger:is(:hover,:focus-visible)::before { transform:translateY(0); }
+@media(prefers-reduced-motion:no-preference) {
+  .index-sheet[open]::backdrop { animation:index-backdrop .4s both; }
+  .index-sheet[open] .index-heading { animation:index-heading .48s .08s backwards; }
+  .index-sheet[open] .index-print { animation:index-print-arrive .72s .09s cubic-bezier(.18,.8,.22,1) backwards; }
+  .index-sheet[open] .section-thumb { animation:index-thumb .5s calc(.12s + var(--delay)) cubic-bezier(.2,.8,.2,1) backwards; }
+  .index-print figcaption { animation:index-caption .32s ease-out; }
+  .index-images img { transition:opacity .3s, transform .52s cubic-bezier(.2,.8,.2,1); }
+  .index-images img[data-visible=true] { z-index:1; animation:index-picture .46s cubic-bezier(.2,.8,.2,1); }
+  .index-sheet[data-personal=true] .index-images img[data-visible=true] { animation-name:index-portrait; }
+  .credential-preview { z-index:2; animation:index-picture .46s cubic-bezier(.2,.8,.2,1); }
+  @keyframes index-backdrop { from { opacity:0; } }
+  @keyframes index-heading { from { opacity:0; transform:translateY(-8px); } }
+  @keyframes index-print-arrive { from { opacity:0; transform:translate(var(--print-offset),24px) rotate(var(--print-turn)) scale(.94); } }
+  @keyframes index-thumb { from { opacity:0; transform:translateX(18px) rotate(4deg); } }
+  @keyframes index-caption { from { opacity:0; translate:0 4px; } }
+  @keyframes index-picture { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
+  @keyframes index-portrait { from { opacity:0; transform:scale(1.1); } to { opacity:1; transform:scale(1); } }
+}
+
+/* Index sheet: numbered rows with a note each, and a footer, so the page reads as full */
+.index-inner { min-height:100dvh; box-sizing:border-box; display:flex; flex-direction:column; }
+.index-layout { flex:1; min-height:0; }
+.index-layout nav { border-bottom:1px solid #3926412e; }
+.index-layout nav a {
+  display:grid; grid-template-columns:2.6rem auto 1fr; align-items:baseline; column-gap:.6rem;
+  border-top:1px solid #3926412e; padding-block:.16em .2em;
+}
+.index-num { font:500 .82rem/1 "Geist",sans-serif; letter-spacing:.08em; color:#8a6aa0; transition:color .3s; }
+.index-meta {
+  justify-self:end; text-align:right; max-width:15em; font:400 .9rem/1.35 "Geist",sans-serif;
+  letter-spacing:0; font-style:normal; color:#6d5f73; transition:color .3s,translate .3s;
+}
+.index-meta b { display:block; font-weight:600; color:#332938; }
+.index-layout a:is(:hover,:focus-visible) .index-num { color:#784496; }
+.index-layout a:is(:hover,:focus-visible) .index-meta { translate:-.4em 0; color:#4b3a55; }
+.index-foot {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 32px;
+  border-top:1px solid #3926414a; padding-top:14px; font:500 .92rem/1.3 "Geist",sans-serif;
+}
+.index-foot p { margin:0; font:italic 1.15rem Georgia,serif; }
+.index-foot ul { display:flex; flex-wrap:wrap; gap:4px 22px; margin:0; padding:0; list-style:none; }
+.index-foot a { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-decoration:underline; text-decoration-color:#3926414a; text-underline-offset:.3em; transition:color .25s,text-decoration-color .25s; }
+.index-foot a:hover { color:#784496; text-decoration-color:currentColor; }
+.index-switch {
+  display:inline-flex; align-items:center; gap:.6em; min-height:44px; padding:0 18px; cursor:pointer;
+  border:1px solid #39264166; border-radius:999px; background:transparent; color:inherit; font:inherit; font-weight:600;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.index-switch span { transition:translate .25s; }
+.index-switch:hover { background:#36263e; border-color:#36263e; color:#fdfbf7; }
+.index-switch:hover span { translate:4px 0; }
+@media(max-width:900px) { .index-meta { display:none; } .index-layout nav a { grid-template-columns:2.2rem 1fr; } }
+@media(max-width:680px) {
+  .index-layout nav a { display:flex; border-top:0; }
+  .index-layout nav { border-bottom:0; }
+  .index-num { display:none; }
+  .index-foot { justify-content:flex-start; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .index-sheet[open] .index-num,.index-sheet[open] .index-meta { animation:index-note .5s calc(.3s + var(--delay)) ease-out backwards; }
+  .index-sheet[open] .index-foot { animation:index-note .5s .35s ease-out backwards; }
+  @keyframes index-note { from { opacity:0; } }
+}
+
+/* Index sheet effects: a drifting outlined word, a leaning print, livelier rows */
+.index-inner { position:relative; }
+.index-heading,.index-layout,.index-foot { position:relative; z-index:1; }
+.index-ghost { position:absolute; inset:auto 0 74px; z-index:0; overflow:hidden; pointer-events:none; user-select:none; mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+.index-ghost>div { display:flex; width:max-content; }
+.index-ghost span {
+  flex:none; white-space:pre; text-transform:uppercase; font:900 clamp(64px,9.5vw,170px)/1 "Geist",sans-serif;
+  letter-spacing:-.03em; color:transparent; -webkit-text-stroke:1.5px rgba(120,68,150,.2);
+}
+.index-print-tilt { perspective:1100px; position:relative; }
+.index-print-tilt::before {
+  content:""; position:absolute; inset:0; background:#fffdfa; box-shadow:0 10px 26px #362b3d14;
+  transform:rotate(-4deg) translate(-10px,8px);
+}
+.index-print { position:relative; }
+.index-layout nav a { position:relative; transition:opacity .35s; }
+.index-layout nav a::after {
+  content:""; position:absolute; inset:auto 0 0; height:2px; background:#784496;
+  transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.index-layout nav a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+.index-layout nav:hover a:not(:hover) { opacity:.38; }
+.index-close span { display:inline-block; transition:rotate .35s cubic-bezier(.2,.8,.2,1); }
+.index-close:hover span { rotate:90deg; }
+@media(max-width:680px) { .index-ghost,.index-print-tilt { display:none; } }
+@media(prefers-reduced-motion:no-preference) {
+  .index-ghost>div { animation:index-drift 38s linear infinite; }
+  .index-sheet[open] .index-ghost { animation:index-note .9s .3s ease-out backwards; }
+  .index-sheet[open] .index-print-tilt::before { animation:index-under .8s .25s cubic-bezier(.18,.8,.22,1) backwards; }
+  .index-print { animation:index-float 7s ease-in-out infinite alternate; }
+  .index-sheet[open] .index-print { animation:index-print-arrive .72s .09s cubic-bezier(.18,.8,.22,1) backwards, index-float 7s .8s ease-in-out infinite alternate; }
+  @keyframes index-drift { to { transform:translateX(-50%); } }
+  @keyframes index-under { from { opacity:0; transform:rotate(0deg) translate(0,0); } }
+  @keyframes index-float { from { translate:0 -6px; } to { translate:0 6px; } }
+}

@@ -1,0 +1,67 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999999;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  color: #261934;
+  background: #f4effa;
+}
+.welcome-type {
+  position: absolute;
+  bottom: calc(50% + 22px);
+  width: 100%;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  text-align: center;
+  transition: opacity .18s, transform .28s;
+}
+.welcome-type span { grid-area: 1 / 1; white-space: nowrap; }
+.welcome-hello {
+  font: italic 500 clamp(4.5rem, 13vw, 11rem)/1.16 Georgia, serif;
+  letter-spacing: -.075em;
+  padding-inline: .12em;
+}
+.welcome-vanakkam {
+  font: 600 clamp(2rem, 8.6vw, 7.2rem)/1.45 "Nirmala UI", "Tamil Sangam MN", "Noto Sans Tamil", sans-serif;
+  color: #69379a;
+  transform: translateY(115%);
+}
+.welcome-credit {
+  position: absolute;
+  top: calc(50% + 30px);
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  font: 550 .82rem/1.4 "Geist", sans-serif;
+  letter-spacing: .045em;
+  transition: opacity .18s;
+}
+.welcome-credit i { width: 16px; height: 1px; background: currentColor; }
+.loading-wrap {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: clamp(60px, 7vw, 96px);
+  min-height: 12px;
+  border-radius: 100px;
+  background: #1a1a1a;
+  transition: min-width .8s, min-height .8s, border-radius .8s;
+  transition-timing-function: cubic-bezier(.33,.11,1,.72);
+}
+.is-opening .loading-wrap {
+  min-width: calc(100vw + 5000px);
+  min-height: calc(100vh + 500px);
+  border-radius: 5000px;
+}
+.is-opening .welcome-type { opacity: 0; transform: translateY(12px); }
+.is-opening .welcome-credit { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-hello { animation: welcome-turn .38s .65s cubic-bezier(.65,0,.35,1) forwards; }
+  .welcome-vanakkam { animation: welcome-rise .44s .69s cubic-bezier(.16,1,.3,1) forwards; }
+}
+@keyframes welcome-turn { to { transform: translateY(-120%) rotate(-4deg); } }
+@keyframes welcome-rise { to { transform: translateY(0); } }
