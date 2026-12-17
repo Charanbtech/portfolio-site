@@ -57,8 +57,8 @@ export const config = {
   about: {
     title: "About Me",
     description: [
-      "I’m Charan, a developer from Tamil Nadu who builds worlds you can step into and the intelligence that makes them respond.",
-      "I work across two fields that keep pulling toward each other. In XR, I build virtual and mixed reality experiences in Unity and C#. In AI, I work with deep learning and computer vision, building models that can read a gesture or understand what a camera sees.",
+      "I’m Charan B, an XR developer from Tamil Nadu. I build VR training simulators in Unity and gesture controls with computer vision.",
+      "During my internship at IITM Pravartak Technologies Foundation in Chennai, I worked on a VR knee surgery simulator that measures joint angles in real time. I also designed the training flow for VMARCH, a casualty care simulator.",
       "I like it most when the two meet: a hand gesture that switches on a lamp, a virtual room where you can practise something difficult before doing it for real. I work end to end, from modelling 3D assets in Blender to full-stack AI apps. I learn by building, and I care about the small details that make an experience feel real.",
     ],
     topSkills: [

@@ -26,7 +26,7 @@ const TITLE_WORDS = [
 const SLATS = 5;
 const GHOST_WORD = "WORKS";
 const LEDE =
-  "Unity XR simulators, Computer Vision pipelines, NLP systems, and Full-Stack AI applications";
+  "Unity XR simulators, computer vision, NLP and AI projects by Charan B";
 // Seconds the page header needs before the first cards start to open.
 const INTRO_LEAD = 0.9;
 

@@ -17,6 +17,7 @@ function renderPage(template: string, path: PagePath) {
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${page.url}">`,
+    '<meta property="og:site_name" content="Charan B Portfolio">',
     '<meta property="og:type" content="website">',
     `<meta property="og:image" content="${siteUrl}/images/charan_about_color.webp">`,
     '<meta name="twitter:card" content="summary_large_image">',
@@ -26,7 +27,7 @@ function renderPage(template: string, path: PagePath) {
     `<article><h2>${escape(p.title)}</h2><p>${escape(p.description)}</p></article>`
   ).join("\n");
   const content = path === "/"
-    ? `<h1>Charan B · XR Developer</h1><p>${escape(config.about.description[0])}</p><p>${escape(config.about.description[1])}</p><a href="/myworks">Explore my XR, AI and computer vision projects</a>`
+    ? `<h1>Charan B Portfolio · XR Developer</h1><p>${escape(config.about.description[0])}</p><p>${escape(config.about.description[1])}</p><a href="/myworks">Explore my XR, AI and computer vision projects</a>`
     : `<h1>Projects by Charan B</h1>${projects}<a href="/">About Charan B</a>`;
   return template.replace("<!--page-head-->", head)
     .replace("<!--page-content-->", `<main>${content}</main>`);

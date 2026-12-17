@@ -58,7 +58,7 @@ const TypewriterName = () => {
   }, [currentText, isDeleting, currentNameIndex, typingSpeed, onScreen]);
 
   return (
-    <h1 className="typewriter-name" style={{ margin: 0 }} ref={rootRef}>
+    <h1 aria-label="Charan B" className="typewriter-name" style={{ margin: 0 }} ref={rootRef}>
       <span>{currentText || "\u00A0"}</span>
       <span className="blinking-cursor" aria-hidden="true">|</span>
     </h1>
